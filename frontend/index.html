@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="LearnMate is an AI-powered, inclusive and adaptive learning companion. Every learner is different — LearnMate adapts to the learner, not the other way around.">
+    <title>LearnMate — learning that adapts to you</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./landing.css">
+    <script src="./app.js" defer></script>
+    <script src="./landing.js" defer></script>
+  </head>
+  <body id="top">
+    <header class="lm-nav" id="public-header">
+      <div class="lm-nav__inner">
+        <a class="lm-brand" href="#home" data-action="home" aria-label="LearnMate home">
+          <span class="lm-brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="presentation">
+              <defs>
+                <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#7b6ff0"></stop>
+                  <stop offset="0.55" stop-color="#6356c7"></stop>
+                  <stop offset="1" stop-color="#06b6d4"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="30" height="30" rx="10" fill="url(#brand-gradient)"></rect>
+              <path d="M11 10v9.5a2.5 2.5 0 0 0 2.5 2.5H21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+              <circle cx="21.2" cy="11.4" r="2.1" fill="#ffffff" opacity="0.92"></circle>
+            </svg>
+          </span>
+          <span class="lm-brand__text">LearnMate</span>
+        </a>
+
+        <nav class="lm-nav__links" id="lm-nav-links" aria-label="Primary navigation">
+          <a href="#home" class="lm-nav__link" data-nav-link>Home</a>
+          <a href="#features" class="lm-nav__link" data-nav-link>Features</a>
+          <a href="#how-it-works" class="lm-nav__link" data-nav-link>How It Works</a>
+          <a href="#inclusive" class="lm-nav__link" data-nav-link>Inclusive Learning</a>
+          <a href="#about" class="lm-nav__link" data-nav-link>About</a>
+        </nav>
+
+        <div class="lm-nav__actions">
+          <button class="lm-btn lm-btn--quiet" data-auth="login" type="button">Login</button>
+          <button class="lm-btn lm-btn--primary lm-btn--sm" data-auth="register" type="button">Get Started</button>
+        </div>
+
+        <button
+          class="lm-nav__toggle"
+          id="lm-nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="lm-nav-links"
+          aria-label="Open navigation menu"
+        >
+          <span class="lm-nav__toggle-bar"></span>
+          <span class="lm-nav__toggle-bar"></span>
+          <span class="lm-nav__toggle-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <header id="app-header" class="app-header" hidden>
+      <a class="brand" href="#" data-action="home"><span class="brand-mark">L</span> LearnMate</a>
+      <nav id="app-navigation" class="app-navigation" aria-label="Learning workspace">
+        <button class="nav-link active" data-screen="dashboard" type="button">Overview</button>
+        <button class="nav-link" data-screen="library" type="button">Subjects &amp; notes</button>
+        <button class="nav-link" data-screen="study" type="button">Practice</button>
+        <button class="nav-link" data-screen="tutor" type="button">Tutor</button>
+        <button class="nav-link" data-screen="analytics" type="button">Insights</button>
+        <button class="nav-link" data-screen="classrooms" type="button">Classrooms</button>
+        <button class="nav-link" data-screen="accessibility" type="button">Preferences</button>
+      </nav>
+      <small id="header-ai-status" aria-live="polite">Checking AI status…</small>
+      <span id="user-label" class="user-label"></span>
+      <button id="logout-button" class="button button-secondary" type="button">Sign out</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open workspace navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <div id="global-message" class="global-message" role="status" aria-live="polite" hidden></div>
+    <div id="startup-screen" class="startup-screen" role="status" aria-live="polite">
+      <div class="startup-card">
+        <span class="startup-mark" aria-hidden="true">L</span>
+        <span class="startup-copy"><b>LearnMate</b><small>Opening LearnMate…</small></span>
+      </div>
+    </div>
+
+    <main>
+      <section id="landing-screen" class="lm-landing">
+        <!-- ============================== HERO ============================== -->
+        <section class="lm-hero" id="home">
+          <div class="lm-hero__glow lm-hero__glow--purple" aria-hidden="true"></div>
+          <div class="lm-hero__glow lm-hero__glow--cyan" aria-hidden="true"></div>
+          <div class="lm-hero__grid-lines" aria-hidden="true"></div>
+
+          <div class="lm-hero__inner">
+            <div class="lm-hero__copy">
+              <span class="lm-eyebrow lm-eyebrow--dot">
+                <span class="lm-dot" aria-hidden="true"></span>
+                AI learning companion · evidence-aware practice · text-first learning
+              </span>
+
+              <h1 class="lm-hero__title">
+                Learning is not about getting the right answer.
+                <span class="lm-accent">It's about truly understanding it.</span>
+              </h1>
+
+              <p class="lm-hero__lede">
+                Ask questions with or without study notes. LearnMate can tutor, create practice
+                from readable material and save evidence from your answers when live AI is available.
+              </p>
+
+              <div class="lm-hero__actions">
+                <button class="lm-btn lm-btn--primary lm-btn--lg" data-auth="register" type="button">
+                  Get Started
+                  <svg class="lm-btn__icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </button>
+                <a class="lm-btn lm-btn--glass lm-btn--lg" href="#features">
+                  Explore Features
+                  <svg class="lm-btn__icon" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M10 4v11M5.5 11 10 15.5 14.5 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <p class="lm-hero__note" id="landing-ai-note">
+                General tutoring does not require notes. Material-based learning uses a source you select.
+                AI responses require an available provider; configuration alone does not guarantee a response.
+              </p>
+
+              <ul class="lm-hero__pillars" aria-label="LearnMate pillars">
+                <li>AI learning companion</li>
+                <li>Adaptive learning direction</li>
+                <li>Evidence-based understanding</li>
+                <li>Text-first access</li>
+              </ul>
+            </div>
+
+            <div class="lm-hero__stage" data-robot-stage data-mood="welcome">
+              <div class="lm-chip lm-chip--plan" data-float="1">
+                <span class="lm-chip__icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M5 3.5h7l3 3v10H5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path><path d="M8 9h5M8 12h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+                </span>
+                <span class="lm-chip__text"><b>Suggests a next step</b><small>Based on saved learning evidence</small></span>
+              </div>
+
+              <div class="lm-chip lm-chip--explain" data-float="2">
+                <span class="lm-chip__icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M10 3.5 12.2 8l4.8.7-3.5 3.4.9 4.8L10 14.6l-4.4 2.3.9-4.8L3 8.7 7.8 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+                </span>
+                <span class="lm-chip__text"><b>Offers a follow-up</b><small>When an answer needs more evidence</small></span>
+              </div>
+
+              <div class="lm-chip lm-chip--check" data-float="3">
+                <span class="lm-chip__icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M7 10.2 9.2 12.4 13.2 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </span>
+                <span class="lm-chip__text"><b>Tracks understanding</b><small>Reasoning, confidence and practice</small></span>
+              </div>
+
+              <div class="lm-chip lm-chip--remember" data-float="4">
+                <span class="lm-chip__icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="M3.5 10a6.5 6.5 0 1 0 2.2-4.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><path d="M5.6 3.2v3.4h3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </span>
+                <span class="lm-chip__text"><b>Remembers progress</b><small>Picks up where you left</small></span>
+              </div>
+
+              <div class="lm-robot" data-robot data-mood="welcome">
+                <svg class="lm-robot__svg" viewBox="0 0 520 560" role="img" aria-label="LearnMate, a friendly metallic AI companion robot with a glowing face">
+                  <defs>
+                    <linearGradient id="lm-shell" x1="140" y1="120" x2="400" y2="470" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#ffffff"></stop>
+                      <stop offset="0.34" stop-color="#e6ecf4"></stop>
+                      <stop offset="0.68" stop-color="#c3ccd9"></stop>
+                      <stop offset="1" stop-color="#98a4b4"></stop>
+                    </linearGradient>
+                    <linearGradient id="lm-shell-dark" x1="150" y1="400" x2="390" y2="560" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#e9eef5"></stop>
+                      <stop offset="0.6" stop-color="#b9c3d1"></stop>
+                      <stop offset="1" stop-color="#8b98a9"></stop>
+                    </linearGradient>
+                    <linearGradient id="lm-face" x1="180" y1="150" x2="340" y2="300" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#1b2838"></stop>
+                      <stop offset="0.55" stop-color="#243349"></stop>
+                      <stop offset="1" stop-color="#111c2b"></stop>
+                    </linearGradient>
+                    <linearGradient id="lm-glow-cyan" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#a8f4ff"></stop>
+                      <stop offset="0.5" stop-color="#38d6f0"></stop>
+                      <stop offset="1" stop-color="#06b6d4"></stop>
+                    </linearGradient>
+                    <linearGradient id="lm-core" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#8b7cf6"></stop>
+                      <stop offset="0.5" stop-color="#6356c7"></stop>
+                      <stop offset="1" stop-color="#06b6d4"></stop>
+                    </linearGradient>
+                    <linearGradient id="lm-rim" x1="150" y1="120" x2="380" y2="330" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"></stop>
+                      <stop offset="0.5" stop-color="#dbe6f2" stop-opacity="0.5"></stop>
+                      <stop offset="1" stop-color="#7f8d9e" stop-opacity="0.15"></stop>
+                    </linearGradient>
+                    <radialGradient id="lm-halo" cx="0.5" cy="0.5" r="0.5">
+                      <stop offset="0.55" stop-color="#6356c7" stop-opacity="0.16"></stop>
+                      <stop offset="0.8" stop-color="#06b6d4" stop-opacity="0.12"></stop>
+                      <stop offset="1" stop-color="#06b6d4" stop-opacity="0"></stop>
+                    </radialGradient>
+                    <radialGradient id="lm-shadow" cx="0.5" cy="0.5" r="0.5">
+                      <stop offset="0" stop-color="#1d2735" stop-opacity="0.34"></stop>
+                      <stop offset="1" stop-color="#1d2735" stop-opacity="0"></stop>
+                    </radialGradient>
+                    <filter id="lm-soft" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="11"></feGaussianBlur>
+                    </filter>
+                    <filter id="lm-glow-sm" x="-60%" y="-60%" width="220%" height="220%">
+                      <feGaussianBlur stdDeviation="6"></feGaussianBlur>
+                    </filter>
+                  </defs>
+
+                  <circle cx="260" cy="250" r="215" fill="url(#lm-halo)"></circle>
+                  <ellipse cx="262" cy="521" rx="152" ry="22" fill="url(#lm-shadow)"></ellipse>
+
+                  <g class="lm-robot__orbit" opacity="0.5">
+                    <ellipse cx="260" cy="248" rx="196" ry="60" fill="none" stroke="#6356c7" stroke-opacity="0.3" stroke-width="1.6" stroke-dasharray="7 11"></ellipse>
+                  </g>
+
+                  <!-- torso -->
+                  <g class="lm-robot__body">
+                    <path d="M152 556c1-73 44-126 108-126s107 53 108 126z" fill="url(#lm-shell-dark)" stroke="#f3f7fc" stroke-opacity="0.85" stroke-width="5"></path>
+                    <path d="M196 470c17-16 39-25 64-25s47 9 64 25c-14 14-38 22-64 22s-50-8-64-22z" fill="#aab5c4" fill-opacity="0.55"></path>
+                    <rect x="238" y="374" width="44" height="52" rx="16" fill="#8e9bae"></rect>
+                    <g class="lm-robot__core">
+                      <circle cx="260" cy="500" r="30" fill="url(#lm-core)" opacity="0.55" filter="url(#lm-glow-sm)"></circle>
+                      <path d="M260 476 279 487v26l-19 11-19-11v-26z" fill="#16202f" stroke="url(#lm-core)" stroke-width="3"></path>
+                      <path d="M252 494h16M260 486v16" stroke="#7ff0ff" stroke-width="2.6" stroke-linecap="round"></path>
+                    </g>
+                  </g>
+
+                  <!-- head -->
+                  <g class="lm-robot__head">
+                    <path d="M259 60v34" stroke="#b8c3d1" stroke-width="8" stroke-linecap="round"></path>
+                    <circle class="lm-robot__antenna" cx="259" cy="54" r="8" fill="#5ff0ff"></circle>
+                    <circle cx="259" cy="54" r="15" fill="#5ff0ff" opacity="0.28" filter="url(#lm-glow-sm)"></circle>
+
+                    <rect x="150" y="104" width="220" height="212" rx="82" fill="url(#lm-shell)" stroke="url(#lm-rim)" stroke-width="5"></rect>
+                    <path d="M182 128c14-13 33-20 53-20" stroke="#ffffff" stroke-opacity="0.9" stroke-width="7" stroke-linecap="round"></path>
+                    <rect x="176" y="128" width="168" height="158" rx="60" fill="url(#lm-face)"></rect>
+                    <rect x="176" y="128" width="168" height="158" rx="60" fill="none" stroke="#9fd8ff" stroke-opacity="0.35" stroke-width="2"></rect>
+
+                    <g class="lm-robot__eyes" fill="url(#lm-glow-cyan)">
+                      <ellipse class="lm-eye" cx="228" cy="205" rx="17" ry="21"></ellipse>
+                      <ellipse class="lm-eye" cx="292" cy="205" rx="17" ry="21"></ellipse>
+                    </g>
+                    <g class="lm-robot__sparkles" fill="#eafdff">
+                      <circle cx="222" cy="197" r="4.4" opacity="0.9"></circle>
+                      <circle cx="286" cy="197" r="4.4" opacity="0.9"></circle>
+                    </g>
+
+                    <g class="lm-robot__mouth" stroke="#8ef2ff" stroke-width="5.5" stroke-linecap="round" fill="none">
+                      <path class="lm-mouth lm-mouth--welcome" d="M240 248c7 9 33 9 40 0"></path>
+                      <path class="lm-mouth lm-mouth--thinking" d="M242 252h36"></path>
+                      <path class="lm-mouth lm-mouth--care" d="M239 245c8 12 34 12 42 0"></path>
+                    </g>
+
+                    <g class="lm-robot__ears">
+                      <circle cx="152" cy="206" r="27" fill="#c3ccd9" stroke="#f2f6fb" stroke-width="4"></circle>
+                      <circle cx="152" cy="206" r="14" fill="#24344a"></circle>
+                      <circle cx="152" cy="206" r="14" fill="none" stroke="url(#lm-glow-cyan)" stroke-width="3"></circle>
+                      <circle cx="368" cy="206" r="27" fill="#c3ccd9" stroke="#f2f6fb" stroke-width="4"></circle>
+                      <circle cx="368" cy="206" r="14" fill="#24344a"></circle>
+                      <circle cx="368" cy="206" r="14" fill="none" stroke="url(#lm-glow-cyan)" stroke-width="3"></circle>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="lm-hero__ground" aria-hidden="true"></div>
+            </div>
+          </div>
+        </section>
+
+<!-- ============================== THE LEARNING PROBLEM ============================== -->
+        <section class="lm-section lm-problem" id="problem" aria-labelledby="problem-title">
+          <div class="lm-wrap">
+            <header class="lm-section__head">
+              <span class="lm-eyebrow">The learning problem</span>
+              <h2 class="lm-section__title" id="problem-title">
+                Most learning systems were never built for
+                <span class="lm-accent">the learner.</span>
+              </h2>
+              <p class="lm-section__lede">
+                Learners are not failing because they are not trying. They are often working inside a
+                system that cannot see how they learn.
+              </p>
+            </header>
+
+            <div class="lm-problem__grid">
+              <article class="lm-card lm-problem__card" data-reveal>
+                <span class="lm-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M3.5 19c.6-3 2.9-4.8 5.5-4.8s4.9 1.8 5.5 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path><circle cx="16.8" cy="9.6" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M15.6 14.4c2.4-.4 4.4 1 4.9 3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+                </span>
+                <h3>Everyone learns differently</h3>
+                <p>Pace, prior knowledge, language, working memory and confidence vary from person to person.</p>
+              </article>
+
+              <article class="lm-card lm-problem__card" data-reveal>
+                <span class="lm-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"></rect><path d="M3.5 9.5h17M8 4.5v5M14 14h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+                </span>
+                <h3>One method for everyone</h3>
+                <p>Traditional teaching follows a single path — the same explanation, order and pace for a whole room.</p>
+              </article>
+
+              <article class="lm-card lm-problem__card" data-reveal>
+                <span class="lm-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3.5c4 0 7 2.8 7 6.4 0 4.4-4.4 7-7 10.6-2.6-3.6-7-6.2-7-10.6 0-3.6 3-6.4 7-6.4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><path d="M9.5 10.2h5M12 7.7v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+                </span>
+                <h3>Answers without understanding</h3>
+                <p>Memorising an answer can produce a correct score while the underlying concept stays unclear.</p>
+              </article>
+
+              <article class="lm-card lm-problem__card" data-reveal>
+                <span class="lm-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"></circle><circle cx="12" cy="12" r="1.2" fill="currentColor"></circle></svg>
+                </span>
+                <h3>Weak areas stay invisible</h3>
+                <p>A total score rarely shows which idea broke down, or whether it was reasoning, recall or application.</p>
+              </article>
+
+              <article class="lm-card lm-problem__card lm-problem__card--wide" data-reveal>
+                <span class="lm-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4v3a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.7"></path><path d="M5.5 11v.4a6.5 6.5 0 0 0 13 0V11M12 18v2.5M8.5 20.5h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+                </span>
+                <h3>Communication and accessibility barriers</h3>
+                <p>
+                  A learner who is deaf, hard of hearing, non-speaking, dyslexic, a keyboard-only user,
+                  or learning in a second language meets barriers before the subject even begins.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== MEET LEARNMATE ============================== -->
+        <section class="lm-section lm-companion" id="features" aria-labelledby="companion-title">
+          <div class="lm-wrap lm-companion__inner">
+            <div class="lm-companion__visual">
+              <div class="lm-avatar" aria-hidden="true">
+                <svg viewBox="0 0 200 200" role="presentation">
+                  <circle cx="100" cy="100" r="94" fill="#ffffff" opacity="0.55"></circle>
+                  <rect x="34" y="46" width="132" height="112" rx="52" fill="url(#lm-shell)"></rect>
+                  <rect x="50" y="60" width="100" height="84" rx="36" fill="url(#lm-face)"></rect>
+                  <g fill="url(#lm-glow-cyan)">
+                    <ellipse cx="80" cy="98" rx="9" ry="11"></ellipse>
+                    <ellipse cx="120" cy="98" rx="9" ry="11"></ellipse>
+                  </g>
+                  <path d="M88 122c6 7 18 7 24 0" stroke="#8ef2ff" stroke-width="4" stroke-linecap="round" fill="none"></path>
+                  <circle cx="100" cy="46" r="6" fill="#5ff0ff"></circle>
+                </svg>
+              </div>
+
+              <div class="lm-plan-card">
+                <div class="lm-plan-card__head">
+                  <span class="lm-plan-card__dot" aria-hidden="true"></span>
+                  <b>Example next steps</b>
+                </div>
+                <ul class="lm-plan-card__list">
+                  <li><span>Goal</span><b>Understand photosynthesis</b></li>
+                  <li><span>Next step</span><b>Apply it to a new example</b></li>
+                  <li><span>Check</span><b>Explain it in your own words</b></li>
+                </ul>
+                <p class="lm-plan-card__note">
+                  Illustration only, not a live learner record. The current prototype recommends practice
+                  from saved evidence; complete goal-based study plans are not available yet.
+                </p>
+              </div>
+            </div>
+
+            <div class="lm-companion__copy">
+              <span class="lm-eyebrow">Meet LearnMate</span>
+              <h2 class="lm-section__title" id="companion-title">
+                A companion that teaches the way
+                <span class="lm-accent">you need to be taught.</span>
+              </h2>
+              <p class="lm-section__lede lm-section__lede--left">
+                Ask the tutor a general educational question, or choose readable notes for
+                source-based learning. Practice records your answers and can ask a follow-up when
+                more evidence is needed.
+              </p>
+
+              <ul class="lm-capabilities">
+                <li><b>General AI Tutor</b><span>Ask educational questions without uploading notes.</span></li>
+                <li><b>Selected-source learning</b><span>Choose personal notes or an authorized classroom text resource.</span></li>
+                <li><b>Reasoning and confidence</b><span>Share how you reached an answer and how sure you feel.</span></li>
+                <li><b>Diagnostic follow-ups</b><span>Get another question when one response is not enough evidence.</span></li>
+                <li><b>Saved progress</b><span>Review evidence from recorded practice and delayed checks.</span></li>
+                <li><b>Honest AI errors</b><span>Provider failures are reported; LearnMate does not invent an answer.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== AGENTIC AI ============================== -->
+        <section class="lm-section lm-cycle-section" id="how-it-works" aria-labelledby="cycle-title">
+          <div class="lm-wrap">
+            <header class="lm-section__head">
+              <span class="lm-eyebrow lm-eyebrow--light">Current AI-supported learning flow</span>
+              <h2 class="lm-section__title" id="cycle-title">
+                Learn independently, with
+                <span class="lm-accent lm-accent--light">evidence from practice.</span>
+              </h2>
+              <p class="lm-section__lede">
+                This prototype connects tutoring, practice and saved learning evidence. A broader
+                autonomous planning cycle is a future direction, not a feature claim.
+              </p>
+            </header>
+
+            <ol class="lm-cycle">
+              <li class="lm-cycle__step" data-reveal>
+                <span class="lm-cycle__node" aria-hidden="true">01</span>
+                <h3>Choose a learning path</h3>
+                <p>Ask a general question, study your own notes, or enter an authorized classroom.</p>
+              </li>
+              <li class="lm-cycle__step" data-reveal>
+                <span class="lm-cycle__node" aria-hidden="true">02</span>
+                <h3>Learn with the tutor</h3>
+                <p>Use general learning mode or select readable material as the source for your question.</p>
+              </li>
+              <li class="lm-cycle__step" data-reveal>
+                <span class="lm-cycle__node" aria-hidden="true">03</span>
+                <h3>Practise a topic</h3>
+                <p>Generate practice from readable study material; without it, use the general tutor to learn the topic.</p>
+              </li>
+              <li class="lm-cycle__step" data-reveal>
+                <span class="lm-cycle__node" aria-hidden="true">04</span>
+                <h3>Explain your answer</h3>
+                <p>Record reasoning and optional confidence so feedback has more evidence than a selection alone.</p>
+              </li>
+              <li class="lm-cycle__step" data-reveal>
+                <span class="lm-cycle__node" aria-hidden="true">05</span>
+                <h3>Answer a follow-up</h3>
+                <p>When evidence is uncertain, a diagnostic question can check reasoning or application.</p>
+              </li>
+              <li class="lm-cycle__step" data-reveal>
+                <span class="lm-cycle__node" aria-hidden="true">06</span>
+                <h3>Review the evidence</h3>
+                <p>See recorded correctness, reasoning, confidence, misconceptions and delayed recall where available.</p>
+              </li>
+              <li class="lm-cycle__step" data-reveal>
+                <span class="lm-cycle__node" aria-hidden="true">07</span>
+                <h3>Choose what comes next</h3>
+                <p>Use the suggested next action as guidance; AI evaluation can be mistaken and should be checked.</p>
+              </li>
+            </ol>
+
+            <p class="lm-cycle__footnote">
+              AI analysis, question generation and evaluation require a configured provider. LearnMate
+              reports provider errors rather than showing simulated results.
+            </p>
+          </div>
+        </section>
+
+        <!-- ============================== UNDERSTANDING INTELLIGENCE ENGINE ============================== -->
+        <section class="lm-section lm-uie" id="understanding" aria-labelledby="uie-title">
+          <div class="lm-wrap lm-uie__inner">
+            <div class="lm-uie__copy">
+              <span class="lm-eyebrow">Understanding Intelligence Engine</span>
+              <h2 class="lm-section__title" id="uie-title">
+                It measures demonstrated understanding —
+                <span class="lm-accent">not intelligence.</span>
+              </h2>
+              <p class="lm-section__lede lm-section__lede--left">
+                The current prototype records correctness, reasoning, confidence, explanation,
+                application, consistency and delayed-recall evidence where available. Its level is a
+                provisional, rule-based summary—not a diagnosis or a guarantee of mastery.
+              </p>
+
+              <ul class="lm-uie__list">
+                <li><b>Basic understanding</b><span>Is the answer correct at all?</span></li>
+                <li><b>Explanation</b><span>Can you put the idea in your own words?</span></li>
+                <li><b>Application</b><span>Can you use it on a problem you have not seen?</span></li>
+                <li><b>Reasoning</b><span>Is the route to the answer sound and visible?</span></li>
+                <li><b>Consistency</b><span>Does it hold across different question formats?</span></li>
+                <li><b>Retention</b><span>Is it still there when checked later?</span></li>
+              </ul>
+            </div>
+
+            <figure class="lm-profile" aria-labelledby="profile-caption">
+              <figcaption class="lm-profile__head">
+                <span class="lm-eyebrow">Understanding profile</span>
+                <b id="profile-caption">Evidence, broken down</b>
+              </figcaption>
+
+              <ul class="lm-profile__rows">
+                <li>
+                  <span class="lm-profile__label">Correctness</span>
+                  <span class="lm-profile__track"><i class="lm-profile__fill lm-profile__fill--cyan" style="--v: 0.86"></i></span>
+                  <span class="lm-profile__state">observed</span>
+                </li>
+                <li>
+                  <span class="lm-profile__label">Reasoning</span>
+                  <span class="lm-profile__track"><i class="lm-profile__fill lm-profile__fill--purple" style="--v: 0.64"></i></span>
+                  <span class="lm-profile__state">inferred</span>
+                </li>
+                <li>
+                  <span class="lm-profile__label">Explanation</span>
+                  <span class="lm-profile__track"><i class="lm-profile__fill lm-profile__fill--purple" style="--v: 0.58"></i></span>
+                  <span class="lm-profile__state">inferred</span>
+                </li>
+                <li>
+                  <span class="lm-profile__label">Application</span>
+                  <span class="lm-profile__track"><i class="lm-profile__fill lm-profile__fill--cyan" style="--v: 0.42"></i></span>
+                  <span class="lm-profile__state">partial</span>
+                </li>
+                <li>
+                  <span class="lm-profile__label">Retention</span>
+                  <span class="lm-profile__track"><i class="lm-profile__fill lm-profile__fill--muted" style="--v: 0.18"></i></span>
+                  <span class="lm-profile__state">scheduled</span>
+                </li>
+              </ul>
+
+              <div class="lm-profile__split">
+                <div>
+                  <b>Observed</b>
+                  <p>What your answer and reasoning actually showed.</p>
+                </div>
+                <div>
+                  <b>Inferred</b>
+                  <p>What the evaluator concluded, and how uncertain it is.</p>
+                </div>
+              </div>
+
+              <p class="lm-profile__footnote">
+                Illustration only; these values are not live learner data. Unassessed dimensions should
+                remain unmeasured rather than scored.
+              </p>
+            </figure>
+          </div>
+        </section>
+
+        <!-- ============================== INCLUSIVE LEARNING ============================== -->
+        <section class="lm-section lm-inclusive" id="inclusive" aria-labelledby="inclusive-title">
+          <div class="lm-wrap">
+            <header class="lm-section__head">
+              <span class="lm-eyebrow">Inclusive learning</span>
+              <h2 class="lm-section__title" id="inclusive-title">
+                Every way in should lead to the
+                <span class="lm-accent">same understanding.</span>
+              </h2>
+              <p class="lm-section__lede">
+                Input and output are separate choices. You decide how you ask and how you receive the
+                explanation — and you can change your mind at any time.
+              </p>
+            </header>
+
+            <div class="lm-inclusive__grid">
+              <article class="lm-card lm-inclusive__card" data-reveal>
+                <h3>Communication</h3>
+                <ul class="lm-tag-list">
+                  <li>Text-based learning</li>
+                  <li>Voice input</li>
+                  <li>Voice explanations</li>
+                  <li>Speech-to-text</li>
+                  <li>Text-to-speech</li>
+                  <li>Captions & transcripts</li>
+                </ul>
+              </article>
+
+              <article class="lm-card lm-inclusive__card" data-reveal>
+                <h3>Access & navigation</h3>
+                <ul class="lm-tag-list">
+                  <li>Text-first learning controls</li>
+                  <li>Higher contrast option</li>
+                  <li>Adjustable transcript size</li>
+                  <li>Simplified wording</li>
+                  <li>Language preferences</li>
+                </ul>
+              </article>
+
+              <article class="lm-card lm-inclusive__card lm-inclusive__card--text" data-reveal>
+                <h3>A complete text-only journey</h3>
+                <p>
+                  Every core action — asking a question, answering, reviewing feedback, checking
+                  understanding and reading progress — works without a microphone and without sound.
+                  A learner who is deaf, hard of hearing or non-speaking can complete the whole journey
+                  in text.
+                </p>
+              </article>
+            </div>
+
+            <p class="lm-inclusive__honesty">
+              <b>Stated clearly:</b> LearnMate does not provide sign-language translation, recognition or
+              a signing avatar. Voice dictation runs through your browser's speech recognition, and spoken
+              playback uses a browser or device voice — availability varies by browser, device and
+              installed voices. Sign-language support will only be described as available when genuine,
+              verified sign-language functionality exists.
+            </p>
+          </div>
+        </section>
+<!-- ============================== TWO WORKSPACES ============================== -->
+        <section class="lm-section lm-workspaces" id="workspaces" aria-labelledby="workspaces-title">
+          <div class="lm-wrap">
+            <header class="lm-section__head">
+              <span class="lm-eyebrow">Two learning workspaces</span>
+              <h2 class="lm-section__title" id="workspaces-title">
+                Learn with a class, or
+                <span class="lm-accent">entirely on your own.</span>
+              </h2>
+              <p class="lm-section__lede">
+                The same companion, in two separate spaces. You never need a classroom to start
+                learning.
+              </p>
+            </header>
+
+            <div class="lm-workspaces__grid">
+              <article class="lm-workspace lm-workspace--classroom" data-reveal>
+                <div class="lm-workspace__head">
+                  <span class="lm-workspace__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 8.5 12 4l9 4.5-9 4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path><path d="M7 11v5.2c0 1.6 2.2 2.8 5 2.8s5-1.2 5-2.8V11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+                  </span>
+                  <span class="lm-workspace__label">Classroom learning</span>
+                </div>
+                <h3>Built around a teacher's material</h3>
+                <ul class="lm-workspace__list">
+                  <li>Create classrooms and share a joining code</li>
+                  <li>Add classroom text resources</li>
+                  <li>Create assignments and review student submissions</li>
+                  <li>Give feedback on submitted work</li>
+                  <li>Use authorized classroom resources in the AI Tutor</li>
+                </ul>
+                <button class="lm-btn lm-btn--primary" data-auth="register" type="button">
+                  Create an account
+                  <svg class="lm-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <p class="lm-workspace__note">AI quiz generation, classroom-wide learning analytics and classroom file uploads are not available yet.</p>
+              </article>
+
+              <article class="lm-workspace lm-workspace--personal" data-reveal>
+                <div class="lm-workspace__head">
+                  <span class="lm-workspace__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"></circle><path d="M4.5 20c.8-4 3.9-6.2 7.5-6.2s6.7 2.2 7.5 6.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+                  </span>
+                  <span class="lm-workspace__label">Personal learning</span>
+                </div>
+                <h3>Built around your own goals</h3>
+                <ul class="lm-workspace__list">
+                  <li>Independent learning, no class required</li>
+                  <li>Your own study materials</li>
+                  <li>General AI tutoring without study materials (when the provider responds)</li>
+                  <li>Optional personal learning goals</li>
+                  <li>Practice and progress based on saved evidence</li>
+                </ul>
+                <button class="lm-btn lm-btn--outline" data-auth="register" type="button">
+                  Start learning
+                  <svg class="lm-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <p class="lm-workspace__note">Join a classroom later if you want to — your personal work stays yours.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== FOUR PILLARS ============================== -->
+        <section class="lm-section lm-pillars" id="about" aria-labelledby="pillars-title">
+          <div class="lm-wrap">
+            <header class="lm-section__head">
+              <span class="lm-eyebrow">About LearnMate</span>
+              <h2 class="lm-section__title" id="pillars-title">
+                Four pillars holding up
+                <span class="lm-accent">one idea.</span>
+              </h2>
+              <p class="lm-section__lede">
+                Every learner is different. LearnMate adapts to the learner, not the other way around.
+              </p>
+            </header>
+
+            <div class="lm-pillars__grid">
+              <article class="lm-pillar lm-pillar--one" data-reveal>
+                <span class="lm-pillar__index">01</span>
+                <h3>AI learning companion</h3>
+                <p>Teaches, explains and re-explains with you across a full topic — not a single answer.</p>
+              </article>
+              <article class="lm-pillar lm-pillar--two" data-reveal>
+                <span class="lm-pillar__index">02</span>
+                <h3>Agentic AI direction</h3>
+                <p>The long-term goal is an AI that plans, teaches and adapts. This prototype connects tutoring, practice and evidence, but does not yet autonomously build a complete learning plan.</p>
+              </article>
+              <article class="lm-pillar lm-pillar--three" data-reveal>
+                <span class="lm-pillar__index">03</span>
+                <h3>Understanding Intelligence Engine</h3>
+                <p>Weighs evidence of explanation, application, reasoning, consistency and retention.</p>
+              </article>
+              <article class="lm-pillar lm-pillar--four" data-reveal>
+                <span class="lm-pillar__index">04</span>
+                <h3>Inclusive learning</h3>
+                <p>Text-first, with adjustable contrast and transcript size. Voice is optional; sign-language support is not available yet.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== FINAL CTA ============================== -->
+        <section class="lm-section lm-cta" id="get-started" aria-labelledby="cta-title">
+          <div class="lm-wrap">
+            <div class="lm-cta__panel">
+              <div class="lm-cta__glow" aria-hidden="true"></div>
+              <h2 class="lm-cta__title" id="cta-title">
+                Your learning journey should
+                <span class="lm-accent lm-accent--light">adapt to you.</span>
+              </h2>
+              <p class="lm-cta__lede">
+                Start learning with a companion that understands how you learn.
+              </p>
+              <div class="lm-cta__actions">
+                <button class="lm-btn lm-btn--primary lm-btn--lg" data-auth="register" type="button">
+                  Get Started
+                  <svg class="lm-btn__icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </button>
+                <button class="lm-btn lm-btn--glass lm-btn--lg" data-auth="login" type="button">I already have an account</button>
+              </div>
+              <p class="lm-cta__note">
+                Your materials stay in your account · No audio required · AI provider use may have limits or costs
+              </p>
+            </div>
+          </div>
+        </section>
+      </section>
+<section id="onboarding-screen" class="auth-screen onboarding-screen" hidden>
+  <div class="auth-card onboarding-card">
+    <span class="eyebrow" id="onboarding-eyebrow">WELCOME TO LEARNMATE</span>
+    <h2 id="onboarding-title">Personalize your learning space</h2>
+    <p id="onboarding-subtitle" class="help-text">Share optional background and communication preferences. You can skip now or update these anytime in Preferences.</p>
+    <div id="onboarding-message" class="form-message" role="status" hidden></div>
+    <form id="onboarding-form" class="auth-form onboarding-form" onsubmit="submitOnboarding(event)">
+      <div id="student-onboarding-fields" class="onboarding-section">
+        <div class="onboarding-grid">
+          <label>Education level
+            <select name="education_level">
+              <option value="Secondary school">Secondary school</option>
+              <option value="College">College</option>
+              <option value="Working professional">Working professional</option>
+              <option value="Independent learner">Independent learner</option>
+            </select>
+          </label>
+          <label>Study availability
+            <input name="study_availability" maxlength="60" placeholder="e.g. 1 hour/day">
+          </label>
+        </div>
+        <div class="onboarding-grid">
+          <label>Subjects (comma separated)
+            <input name="subjects" maxlength="300" placeholder="e.g. Math, Biology, Python">
+          </label>
+          <label>Learning goals (comma separated)
+            <input name="learning_goals" maxlength="300" placeholder="e.g. Understand core concepts, exam prep">
+          </label>
+        </div>
+        <label>Interests and topics you want to explore
+          <textarea name="interests" rows="2" maxlength="500" placeholder="e.g. Web development, neuroscience, problem solving"></textarea>
+        </label>
+      </div>
+
+      <div id="teacher-onboarding-fields" class="onboarding-section" hidden>
+        <div class="onboarding-grid">
+          <label>Teaching level
+            <select name="teaching_level">
+              <option value="Secondary school">Secondary school</option>
+              <option value="College / University">College / University</option>
+              <option value="Coaching / Bootcamp">Coaching / Bootcamp</option>
+              <option value="Independent educator">Independent educator</option>
+            </select>
+          </label>
+          <label>Institution or teaching context
+            <input name="institution_or_context" maxlength="200" placeholder="e.g. Computer Science Department or independent">
+          </label>
+        </div>
+        <div class="onboarding-grid">
+          <label>Subjects you teach (comma separated)
+            <input name="teacher_subjects" maxlength="300" placeholder="e.g. Physics, Computer Science">
+          </label>
+          <label>Teaching goals (comma separated)
+            <input name="teaching_goals" maxlength="300" placeholder="e.g. Check conceptual understanding, daily practice">
+          </label>
+        </div>
+        <label>Teaching focus (optional)
+          <textarea name="teaching_focus" rows="2" maxlength="500" placeholder="e.g. Helping students explain reasoning clearly"></textarea>
+        </label>
+      </div>
+
+      <fieldset class="preference-group onboarding-section">
+        <legend>Communication &amp; accessibility preferences</legend>
+        <p class="help-text">These choices sync with your Preferences page and are never a medical assessment.</p>
+        <div class="onboarding-grid">
+          <label>Optional communication preset
+            <select id="onboarding-communication-profile" name="onboarding_communication_profile">
+              <option value="custom">Custom</option>
+              <option value="listen-type">Listen and type</option>
+              <option value="speak-read">Speak and read captions</option>
+              <option value="text-first">Text first</option>
+              <option value="voice-text">Voice and text</option>
+            </select>
+          </label>
+          <label>Input language
+            <select id="onboarding-input-language" name="onboarding_input_language"></select>
+          </label>
+          <label>Preferred response language
+            <select id="onboarding-output-language" name="onboarding_output_language"></select>
+          </label>
+        </div>
+        <div class="preference-columns">
+          <fieldset class="preference-group"><legend>Input methods</legend>
+            <label class="preference-check"><input type="checkbox" name="onboarding_input_modes" value="text" checked> <span><b>Text</b><small>Type questions and answers.</small></span></label>
+            <label class="preference-check"><input type="checkbox" name="onboarding_input_modes" value="voice"> <span><b>Voice dictation</b><small>Optional browser speech input.</small></span></label>
+          </fieldset>
+          <fieldset class="preference-group"><legend>Output methods</legend>
+            <label class="preference-check"><input type="checkbox" name="onboarding_output_modes" value="written" checked> <span><b>Written explanations</b><small>Keep text visible.</small></span></label>
+            <label class="preference-check"><input type="checkbox" name="onboarding_output_modes" value="captions" checked> <span><b>Readable captions</b><small>On-screen transcript.</small></span></label>
+            <label class="preference-check"><input type="checkbox" name="onboarding_output_modes" value="speech"> <span><b>Spoken playback</b><small>Optional browser voice.</small></span></label>
+          </fieldset>
+        </div>
+        <div class="preference-columns">
+          <fieldset class="preference-group"><legend>Learning approach</legend>
+            <label class="preference-check"><input type="checkbox" name="onboarding_learning_styles" value="step_by_step" checked> <span><b>Step-by-step reasoning</b><small>Ordered, clear steps.</small></span></label>
+            <label class="preference-check"><input type="checkbox" name="onboarding_learning_styles" value="interactive"> <span><b>Interactive checks</b><small>Follow-up understanding prompts.</small></span></label>
+          </fieldset>
+          <fieldset class="preference-group"><legend>Reading comfort</legend>
+            <label class="preference-check"><input type="checkbox" name="onboarding_simple_language"> <span><b>Prefer simpler wording</b><small>Clearer everyday phrasing.</small></span></label>
+            <label class="preference-check"><input type="checkbox" name="onboarding_high_contrast"> <span><b>Higher contrast</b><small>Stronger workspace contrast.</small></span></label>
+          </fieldset>
+        </div>
+      </fieldset>
+
+      <div class="onboarding-actions">
+        <button id="onboarding-submit-btn" class="button button-primary" type="submit">Save and continue</button>
+        <button id="onboarding-skip-btn" class="button button-secondary" type="button">Skip for now</button>
+      </div>
+    </form>
+  </div>
+</section>
+<section id="auth-screen" class="auth-screen" hidden>
+
+        <div class="auth-story"><a class="brand" href="#" data-action="home"><span class="brand-mark">L</span> LearnMate</a><span class="eyebrow">A THOUGHTFUL SPACE TO LEARN</span><h1>Your next step<br>starts with a question.</h1><p>Build your own learning space from the materials you already use.</p><div class="auth-points"><span>01 <b>Your subjects and notes</b></span><span>02 <b>Practice that responds to you</b></span><span>03 <b>Progress based on real attempts</b></span></div></div>
+        <div class="auth-card">
+          <div class="auth-tabs"><button id="login-tab" class="auth-tab active" type="button">Sign in</button><button id="register-tab" class="auth-tab" type="button">Create account</button></div>
+          <div id="auth-error" class="form-message" role="alert" hidden></div>
+          <form id="login-form" class="auth-form">
+            <h2>Welcome back</h2><p>Sign in to continue to your learning space.</p>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+            <label for="login-password">Password
+              <span class="password-field">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Your password">
+                <button class="password-toggle" type="button" data-password-toggle="login-password" aria-controls="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+              </span>
+            </label>
+            <button class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            <p class="auth-switch">New to LearnMate? <button class="link-button" type="button" data-auth="register">Create a student or teacher account</button></p>
+          </form>
+          <form id="register-form" class="auth-form" hidden>
+            <h2>Create your account</h2><p>Your learning records are stored in your own account.</p>
+            <label>Your name<input name="name" type="text" autocomplete="name" required minlength="1" maxlength="100" placeholder="Name"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+            <label for="register-password">Password <span class="label-hint">At least 12 characters</span>
+              <span class="password-field">
+                <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="Create a strong password">
+                <button class="password-toggle" type="button" data-password-toggle="register-password" aria-controls="register-password" aria-label="Show password" aria-pressed="false">Show</button>
+              </span>
+            </label>
+            <label>Account type
+              <select name="role" aria-describedby="role-help">
+                <option value="student">Student — learn independently or join a classroom</option>
+                <option value="teacher">Teacher — create classrooms and assignments</option>
+              </select>
+            </label>
+            <p id="role-help" class="help-text">Choose your role once. Your personal learning and classroom access stay separate.</p>
+            <button class="button button-primary button-full" type="submit">Create account <span aria-hidden="true">→</span></button>
+            <p class="auth-switch">Already have an account? <button class="link-button" type="button" data-auth="login">Sign in</button></p>
+          </form>
+          <p class="privacy-note">Use a unique password. Never upload private student records unless you have permission to process them.</p>
+        </div>
+      </section>
+
+      <section id="app-screen" class="app-screen" hidden>
+        <div class="workspace">
+          <section class="page-panel active" data-panel="dashboard">
+            <div class="page-heading"><div><span class="eyebrow" id="role-label">YOUR LEARNING SPACE</span><h1 id="dashboard-title">Your overview</h1><p id="dashboard-subtitle">A snapshot from your saved learning activity.</p></div><button class="button button-primary" data-screen="library" type="button">Add study material <span aria-hidden="true">→</span></button></div>
+            <div id="teacher-notice" class="info-banner" hidden>Teacher account: your personal learning stays separate. Use Classrooms to create classes, share resources and review student work.</div>
+            <div id="ai-notice" class="info-banner ai-banner" role="status"></div>
+            <div class="metric-grid">
+              <article class="metric-card"><span>SUBJECTS</span><b id="metric-subjects">—</b><small>Your saved subjects</small></article>
+              <article class="metric-card"><span>STUDY MATERIALS</span><b id="metric-materials">—</b><small>Your uploaded, readable files</small></article>
+              <article class="metric-card"><span>TOPICS</span><b id="metric-topics">—</b><small>Topics in your subjects</small></article>
+              <article class="metric-card"><span>ANSWER ATTEMPTS</span><b id="metric-attempts">—</b><small>Recorded assessment answers</small></article>
+            </div>
+            <div class="content-grid dashboard-grid">
+              <section class="surface-card"><div class="surface-heading"><div><span class="eyebrow">BASED ON YOUR RECORDS</span><h2>What to work on next</h2></div><button class="link-button" data-screen="analytics" type="button">Learning insights →</button></div><div id="recommendation-list" class="stack-list"></div></section>
+              <section class="surface-card"><div class="surface-heading"><div><span class="eyebrow">YOUR COURSEWORK</span><h2>Subjects</h2></div><button class="link-button" data-screen="library" type="button">Manage →</button></div><div id="dashboard-subjects" class="stack-list"></div></section>
+            </div>
+          </section>
+
+          <section class="page-panel" data-panel="classrooms" hidden>
+            <div class="page-heading">
+              <div>
+                <span class="eyebrow">CLASSROOM LEARNING</span>
+                <h1>Classrooms</h1>
+                <p>Join a teacher-created classroom or manage one you own. Personal learning remains separate.</p>
+              </div>
+            </div>
+            <div id="classroom-message" class="form-message" role="status" hidden></div>
+            <div id="student-classroom-actions" class="surface-card">
+              <div class="surface-heading"><div><span class="eyebrow">JOIN WITH A CODE</span><h2>Join a classroom</h2></div></div>
+              <form id="join-classroom-form" class="inline-form">
+                <input id="join-code" name="code" placeholder="Invitation code" required maxlength="12">
+                <button class="button button-secondary" type="submit">Join classroom</button>
+              </form>
+              <div id="join-message" class="form-message" role="status" hidden></div>
+            </div>
+            <div id="teacher-classroom-actions" class="surface-card" hidden>
+              <div class="surface-heading"><div><span class="eyebrow">CREATE A CLASSROOM</span><h2>Set up a learning space</h2></div></div>
+              <form id="create-classroom-form" class="inline-form">
+                <input id="cc-name" name="name" placeholder="Classroom name" required maxlength="120">
+                <input id="cc-subject" name="subject" placeholder="Subject" maxlength="120">
+                <input id="cc-desc" name="description" placeholder="Description" maxlength="2000">
+                <button class="button button-primary" type="submit">Create classroom</button>
+              </form>
+              <div id="create-message" class="form-message" role="status" hidden></div>
+              <div id="invitation-panel" class="info-banner" hidden></div>
+              <button id="copy-code-btn" class="button button-secondary" type="button" hidden>Copy code</button>
+            </div>
+            <section class="surface-card">
+              <div class="surface-heading"><div><span class="eyebrow">YOUR CLASSROOMS</span><h2>Classroom spaces</h2></div></div>
+              <div id="classroom-list" class="stack-list"></div>
+            </section>
+            <section id="classroom-detail" class="surface-card" hidden>
+              <div class="surface-heading"><div><span class="eyebrow">SELECTED CLASSROOM</span><h2 id="classroom-detail-name"></h2></div></div>
+              <div id="teacher-resource-actions" hidden>
+                <form id="classroom-resource-form" class="inline-form">
+                  <input name="title" placeholder="Resource title" required maxlength="160">
+                  <textarea name="content" rows="3" maxlength="50000" placeholder="Resource notes or instructions" required></textarea>
+                  <button class="button button-secondary" type="submit">Add resource</button>
+                </form>
+                <form id="classroom-assignment-form" class="inline-form">
+                  <input name="title" placeholder="Assignment title" required maxlength="160">
+                  <textarea name="description" rows="3" maxlength="10000" placeholder="Assignment instructions" required></textarea>
+                  <input name="due_at" type="datetime-local" aria-label="Due date">
+                  <button class="button button-primary" type="submit">Create assignment</button>
+                </form>
+              </div>
+              <div id="classroom-detail-message" class="form-message" role="status" hidden></div>
+              <h3>Resources</h3>
+              <div id="classroom-resource-list" class="stack-list"></div>
+              <h3>Assignments</h3>
+              <div id="classroom-assignment-list" class="stack-list"></div>
+            </section>
+          </section>
+
+          <section class="page-panel" data-panel="library" hidden>
+            <div class="page-heading"><div><span class="eyebrow">YOUR MATERIALS, YOUR ORGANIZATION</span><h1>Subjects & notes</h1><p>Create a subject, add your own topics, and upload readable course material.</p></div></div>
+            <div id="library-message" class="form-message" role="status" hidden></div>
+            <div id="library-ai-state" class="info-banner ai-banner" role="status"></div>
+            <div class="library-layout">
+              <section class="surface-card subject-column"><div class="surface-heading"><div><span class="eyebrow">YOUR SUBJECTS</span><h2>Organize your work</h2></div></div><form id="subject-form" class="inline-form"><label class="sr-only" for="subject-name">Subject name</label><input id="subject-name" name="name" required maxlength="100" placeholder="e.g. Biology"><button class="button button-primary" type="submit">Add</button></form><div id="subject-list" class="stack-list"></div><div id="subjects-empty" class="empty-state" hidden><span class="empty-icon">＋</span><b>No subjects yet</b><p>Create a subject to keep notes and topics organized.</p></div></section>
+              <section class="surface-card subject-detail" id="subject-detail" hidden>
+                <div class="surface-heading"><div><span class="eyebrow">SELECTED SUBJECT</span><h2 id="selected-subject-name"></h2><p id="selected-subject-description"></p></div><button id="delete-subject-button" class="button button-danger-quiet" type="button">Delete subject</button></div>
+                <div class="detail-grid">
+                  <section class="detail-block"><div class="surface-heading compact"><div><span class="eyebrow">CONCEPTS</span><h3>Topics</h3></div></div><form id="topic-form" class="inline-form"><label class="sr-only" for="topic-name">Topic name</label><input id="topic-name" name="name" required maxlength="120" placeholder="Add a topic"><button class="button button-secondary" type="submit">Add topic</button></form><div id="topic-list" class="stack-list"></div><div id="topics-empty" class="empty-state small-empty" hidden><p>Add a topic here, or analyze an uploaded note when AI is configured.</p></div></section>
+                  <section class="detail-block"><div class="surface-heading compact"><div><span class="eyebrow">SOURCE MATERIAL</span><h3>Study notes</h3></div></div><form id="upload-form" class="upload-form"><label class="file-picker">Choose a study file<input name="file" type="file" accept=".pdf,.docx,.txt,.md,.jpg,.jpeg,.png,.webp" required><span id="file-name">PDF, DOCX, TXT, Markdown, JPEG, PNG, or WEBP · up to 20 MB</span></label><label>Title (optional)<input name="title" maxlength="160" placeholder="Use the file name"></label><p class="help-text">Text documents extract locally. Images and scanned PDFs may be sent to Gemini for text extraction.</p><label class="resource-consent"><input id="library-resource-consent" type="checkbox"> I consent to Gemini processing this file if remote text extraction is needed.</label><button class="button button-primary" type="submit">Upload and extract text</button></form><div id="material-list" class="stack-list"></div><div id="materials-empty" class="empty-state small-empty" hidden><p>No study files in this subject yet.</p></div></section>
+                </div>
+              </section>
+              <section class="surface-card detail-placeholder" id="detail-placeholder"><span class="empty-icon">▤</span><h2>Choose a subject</h2><p>Your selected subject's topics and notes will appear here.</p></section>
+            </div>
+          </section>
+<section class="page-panel" data-panel="study" hidden>
+            <div class="page-heading"><div><span class="eyebrow">PRACTICE & UNDERSTANDING CHECKS</span><h1>Adaptive practice</h1><p>Answers, reasoning, confidence, and follow-up checks build an evidence-based understanding profile.</p></div></div>
+            <div id="study-message" class="form-message" role="status" hidden></div>
+            <div id="study-ai-state" class="info-banner ai-banner" role="status"></div>
+            <div id="pending-diagnostic-banner" class="info-banner" hidden></div>
+            <div id="delayed-recall-banner" class="info-banner" hidden></div>
+            <section class="surface-card study-setup"><label>Topic<select id="study-topic"><option value="">Choose a topic</option></select></label><label>Question type<select id="question-type"><option value="mcq">Multiple choice</option><option value="short_answer">Short answer</option><option value="long_answer">Long answer</option><option value="descriptive">Descriptive</option><option value="problem_solving">Problem solving</option></select></label><label>Explanation language<select id="study-language"></select></label><div class="study-actions"><button id="start-session" class="button button-primary" type="button">Start practice</button><button id="finish-session" class="button button-secondary" type="button" hidden>Finish session</button></div></section>
+            <section id="question-area" class="surface-card question-area" hidden></section>
+            <section id="diagnostic-area" class="surface-card question-area diagnostic-card" hidden></section>
+            <section id="study-empty" class="empty-state wide-empty"><span class="empty-icon">✳</span><h2>Choose how to learn</h2><p>Practice from uploaded notes, or open the AI Tutor to learn the concept without any material.</p><div class="study-empty-actions"><button class="button button-secondary" data-screen="library" type="button">Add study material →</button><button class="button button-primary" data-screen="tutor" type="button">Ask the AI Tutor →</button></div></section>
+          </section>
+
+          <section class="page-panel" data-panel="tutor" hidden>
+            <div class="page-heading"><div><span class="eyebrow">YOUR PERSONAL AI TUTOR</span><h1>Study companion</h1><p>Ask about any topic. The tutor uses your uploaded notes when available, or general educational knowledge when they are not.</p></div></div>
+            <div id="tutor-message" class="form-message" role="status" hidden></div>
+            <div id="tutor-ai-state" class="info-banner ai-banner" role="status"></div>
+            <section class="surface-card tutor-controls">
+              <label>Learning mode
+                <select id="tutor-mode">
+                  <option value="general">General AI Learning — no material required</option>
+                  <option value="material">Study Material-Based Learning</option>
+                </select>
+              </label>
+              <label id="tutor-source-label" hidden>Study source
+                <select id="tutor-source"><option value="">Choose a personal or classroom source</option></select>
+              </label>
+              <label>Conversation<select id="conversation-select"><option value="">New conversation</option></select></label>
+              <label>Language<select id="tutor-language"></select></label>
+              <button id="new-conversation" class="button button-secondary" type="button">New conversation</button>
+            </section>
+            <div id="tutor-mode-status" class="info-banner" role="status">General AI Learning is active. No uploaded or classroom material is required.</div>
+            <section class="surface-card tutor-resources" aria-labelledby="tutor-resources-heading">
+              <div class="surface-heading">
+                <div><span class="eyebrow">LEARN FROM YOUR RESOURCE</span><h2 id="tutor-resources-heading">Add study material</h2><p>Paste notes or add a document/image. A successfully extracted resource is saved to your library and selected for this tutor chat.</p></div>
+              </div>
+              <p class="info-banner">Text in selected materials and your tutor questions are processed by the configured AI provider. When Gemini is configured, images and scanned PDFs are sent to it for text extraction; without Gemini, these uploads fail clearly and are not saved. Upload only material you are allowed to share.</p>
+              <label class="resource-consent"><input id="tutor-resource-consent" type="checkbox"> I understand and consent to my study material being processed by the configured AI provider when I use the Tutor.</label>
+              <div id="tutor-resource-message" class="form-message" role="status" hidden></div>
+              <div class="tutor-resource-forms">
+                <form id="tutor-text-resource-form" class="tutor-resource-form">
+                  <label for="tutor-resource-title">Resource title <span class="label-hint">Optional</span></label>
+                  <input id="tutor-resource-title" maxlength="160" placeholder="e.g. Photosynthesis notes">
+                  <label for="tutor-resource-text">Paste study text</label>
+                  <textarea id="tutor-resource-text" rows="5" maxlength="500000" placeholder="Paste your notes, a lesson, or an explanation here…" required></textarea>
+                  <button class="button button-secondary" type="submit">Save text and learn from it</button>
+                </form>
+                <form id="tutor-file-resource-form" class="tutor-resource-form">
+                  <label for="tutor-resource-file">Upload a study file</label>
+                  <input id="tutor-resource-file" name="file" type="file" accept=".pdf,.docx,.txt,.md,.jpg,.jpeg,.png,.webp" required>
+                  <p class="help-text">PDF, DOCX, TXT, Markdown, JPEG, PNG or WEBP · up to 20 MB</p>
+                  <button class="button button-secondary" type="submit">Extract, save and learn from it</button>
+                </form>
+              </div>
+            </section>
+            <section class="surface-card tutor-card"><div id="tutor-thread" class="tutor-thread" aria-live="polite"><div class="empty-state"><span class="empty-icon">✦</span><p>Choose general questions or a topic and start a conversation.</p></div></div><form id="tutor-form" class="tutor-form"><label class="sr-only" for="tutor-input">Ask your study companion</label><textarea id="tutor-input" rows="2" maxlength="8000" placeholder="Ask a question about this topic…" required></textarea><div class="tutor-submit-actions"><button id="tutor-mic" class="button button-secondary" type="button" aria-pressed="false">Dictate</button><button class="button button-primary" type="submit">Send <span aria-hidden="true">↑</span></button></div></form><p id="voice-input-status" class="help-text" role="status">Voice dictation is optional. Your browser may process voice input online; LearnMate does not store raw audio.</p><p id="speech-status" class="help-text" role="status" hidden></p><p class="help-text">When uploaded notes are absent or do not cover a question, the tutor may use general knowledge and will identify that basis. AI explanations can still be wrong; check important details.</p></section>
+          </section>
+
+          <section class="page-panel" data-panel="analytics" hidden>
+            <div class="page-heading"><div><span class="eyebrow">EVIDENCE-BASED UNDERSTANDING</span><h1>Learning insights</h1><p>Topic states below separate correctness, reasoning, conceptual explanation, transfer/application, confidence calibration, consistency, and delayed recall. Unassessed topics are never assigned a score.</p></div></div>
+            <div id="analytics-message" class="form-message" role="status" hidden></div>
+            <section class="surface-card"><div class="surface-heading"><div><span class="eyebrow">TOPIC UNDERSTANDING PROFILES</span><h2>Evidence breakdown</h2></div><button class="button button-secondary" data-screen="study" type="button">Practice a topic →</button></div><div id="analytics-list" class="analytics-list"></div><div id="analytics-empty" class="empty-state" hidden><span class="empty-icon">⌁</span><b>No answer history yet</b><p>Complete an AI-generated practice question to see measured learning insights.</p></div></section>
+            <section class="surface-card delayed-recall-card"><div class="surface-heading"><div><span class="eyebrow">RETENTION & DELAYED RECALL</span><h2>Scheduled memory checks</h2></div></div><div id="delayed-recall-list" class="stack-list"></div><div id="delayed-recall-empty" class="empty-state small-empty" hidden><p>Delayed recall checks are scheduled automatically once a topic reaches Level 3 understanding.</p></div></section>
+            <div class="history-grid">
+              <section class="surface-card"><div class="surface-heading"><div><span class="eyebrow">RECORDED TIME</span><h2>Learning sessions</h2></div></div><div id="session-history" class="stack-list"></div><div id="sessions-empty" class="empty-state" hidden><p>No learning sessions recorded yet.</p></div></section>
+              <section class="surface-card"><div class="surface-heading"><div><span class="eyebrow">SAVED EVALUATIONS</span><h2>Recent answers</h2></div></div><div id="attempt-history" class="stack-list"></div><div id="attempts-empty" class="empty-state" hidden><p>No assessment answers recorded yet.</p></div></section>
+            </div>
+          </section>
+
+          <section class="page-panel" data-panel="accessibility" hidden>
+            <div class="page-heading"><div><span class="eyebrow">YOUR PREFERENCES, YOUR CHOICE</span><h1>Accessibility & communication</h1><p>Choose input and output preferences independently. These settings are optional and are not a medical assessment.</p></div><button id="revisit-onboarding-button" class="button button-secondary" type="button">Update onboarding profile</button></div>
+            <div id="preferences-message" class="form-message" role="status" hidden></div>
+            <form id="preferences-form" class="surface-card preferences-form">
+              <label class="preference-field">Optional communication preset<select id="communication-profile" name="communication_profile"><option value="custom">Custom</option><option value="listen-type">Listen and type</option><option value="speak-read">Speak and read captions</option><option value="text-first">Text first</option><option value="voice-text">Voice and text</option></select></label>
+              <p class="help-text">Presets fill the choices below; you can change any choice independently.</p>
+              <div class="preference-columns">
+                <fieldset class="preference-group"><legend>Preferred input methods</legend>
+                  <label class="preference-check"><input type="checkbox" name="input_modes" value="text"> <span><b>Text</b><small>Type questions and answers.</small></span></label>
+                  <label class="preference-check"><input type="checkbox" name="input_modes" value="voice"> <span><b>Voice dictation</b><small>Browser speech recognition; review the transcript before sending.</small></span></label>
+                  <p class="help-text">Sign-language recognition is not available. No camera or sign-language recording is active.</p>
+                </fieldset>
+                <fieldset class="preference-group"><legend>Preferred output methods</legend>
+                  <label class="preference-check"><input type="checkbox" name="output_modes" value="written"> <span><b>Written explanations</b><small>Text stays available in the conversation.</small></span></label>
+                  <label class="preference-check"><input type="checkbox" name="output_modes" value="captions"> <span><b>Readable transcript / captions</b><small>Conversation text remains on screen.</small></span></label>
+                  <label class="preference-check"><input type="checkbox" name="output_modes" value="speech"> <span><b>Spoken playback</b><small>Uses an available browser voice when you select Listen.</small></span></label>
+                  <p class="help-text">Sign-language output, generated visual lessons, and a live avatar are not available.</p>
+                </fieldset>
+              </div>
+              <div class="preference-columns">
+                <fieldset class="preference-group"><legend>Learning approach</legend>
+                  <label class="preference-check"><input type="checkbox" name="learning_styles" value="step_by_step"> <span><b>Step-by-step reasoning</b><small>Ask the tutor to show the explanation in ordered steps.</small></span></label>
+                  <label class="preference-check"><input type="checkbox" name="learning_styles" value="interactive"> <span><b>Interactive checks</b><small>Ask for a focused check-for-understanding question when appropriate.</small></span></label>
+                  <p class="help-text">Generated diagrams, animations, and visual demonstrations are not available yet.</p>
+                </fieldset>
+              </div>
+              <div class="preference-columns">
+                <label class="preference-field">Input language
+                  <select name="input_language" id="input-language"></select>
+                </label>
+                <label class="preference-field">Preferred response language
+                  <select name="output_language" id="output-language"></select>
+                </label>
+                <label class="preference-field">Speech playback speed
+                  <select name="speech_rate"><option value="0.75">Slower</option><option value="1">Normal</option><option value="1.25">Faster</option><option value="1.5">Fast</option></select>
+                </label>
+                <label class="preference-field">Transcript text size
+                  <select name="caption_size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
+                </label>
+              </div>
+              <div class="preference-columns preference-toggles">
+                <label class="preference-check"><input type="checkbox" name="simple_language"> <span><b>Prefer simpler wording</b><small>A response preference; AI accuracy and availability are not guaranteed.</small></span></label>
+                <label class="preference-check"><input type="checkbox" name="high_contrast"> <span><b>Higher contrast</b><small>Increase contrast across the learning workspace.</small></span></label>
+              </div>
+              <div class="info-banner">Language and voice availability varies by model, browser, device, and installed voices. AI responses in these languages have not all been verified. Voice dictation may be processed by your browser provider; LearnMate does not store raw audio. Spoken playback may use browser or device voice services. No external service receives your saved preferences from LearnMate.</div>
+              <button class="button button-primary" type="submit">Save preferences</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lm-footer" id="footer">
+      <div class="lm-footer__inner">
+        <div class="lm-footer__brand">
+          <a class="lm-brand" href="#home" data-action="home">
+            <span class="lm-brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" role="presentation">
+                <rect x="1" y="1" width="30" height="30" rx="10" fill="url(#brand-gradient)"></rect>
+                <path d="M11 10v9.5a2.5 2.5 0 0 0 2.5 2.5H21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+                <circle cx="21.2" cy="11.4" r="2.1" fill="#ffffff" opacity="0.92"></circle>
+              </svg>
+            </span>
+            <span class="lm-brand__text">LearnMate</span>
+          </a>
+          <p>Every learner is different. LearnMate adapts to the learner, not the other way around.</p>
+        </div>
+
+        <nav class="lm-footer__col" aria-labelledby="footer-product">
+          <h2 id="footer-product">Product</h2>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#understanding">Understanding Engine</a></li>
+            <li><a href="#workspaces">Learning workspaces</a></li>
+          </ul>
+        </nav>
+
+        <nav class="lm-footer__col" aria-labelledby="footer-learn">
+          <h2 id="footer-learn">Learn</h2>
+          <ul>
+            <li><a href="#inclusive">Inclusive learning</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#problem">The learning problem</a></li>
+            <li><a href="#get-started">Get started</a></li>
+          </ul>
+        </nav>
+
+        <nav class="lm-footer__col" aria-labelledby="footer-account">
+          <h2 id="footer-account">Account</h2>
+          <ul>
+            <li><button class="lm-footer__link" data-auth="login" type="button">Login</button></li>
+            <li><button class="lm-footer__link" data-auth="register" type="button">Create account</button></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="lm-footer__base">
+        <p>© 2026 LearnMate. Learning grounded in your own materials.</p>
+        <p class="lm-footer__note">
+          Accessibility is shown only where it genuinely works in this build. Sign-language
+          translation is not available.
+        </p>
+        <a class="lm-footer__top" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
