@@ -58,9 +58,7 @@ window.pickOption = (options, title) => {
   return options[num - 1];
 };
 
-const API_BASE = (window.location.port === "8000" || window.location.port === "8001")
-  ? ""
-  : window.location.protocol + "//" + window.location.hostname + ":8000";
+const API_BASE = "";
 
 async function api(path, options = {}) {
   const headers = new Headers(options.headers || {});
