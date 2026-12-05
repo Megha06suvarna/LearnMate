@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#f5f7fb">
     <meta name="description" content="LearnMate is an AI-powered, inclusive and adaptive learning companion. Every learner is different — LearnMate adapts to the learner, not the other way around.">
     <title>LearnMate — learning that adapts to you</title>
-    <link rel="stylesheet" href="./styles.css">
-    <link rel="stylesheet" href="./landing.css">
-    <script src="./app.js" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261205-2">
+    <link rel="stylesheet" href="./landing.css?v=20261205-2">
+    <script src="./app.js?v=20261205-2" defer></script>
     <script src="./landing.js" defer></script>
   </head>
   <body id="top">
@@ -817,7 +817,7 @@
           <fieldset class="preference-group"><legend>Output methods</legend>
             <label class="preference-check"><input type="checkbox" name="onboarding_output_modes" value="written" checked> <span><b>Written explanations</b><small>Keep text visible.</small></span></label>
             <label class="preference-check"><input type="checkbox" name="onboarding_output_modes" value="captions" checked> <span><b>Readable captions</b><small>On-screen transcript.</small></span></label>
-            <label class="preference-check"><input type="checkbox" name="onboarding_output_modes" value="speech"> <span><b>Spoken playback</b><small>Optional browser voice.</small></span></label>
+            <label class="preference-check"><input type="checkbox" name="onboarding_output_modes" value="speech"> <span><b>Spoken playback</b><small>Hear learning text with an available browser or device voice.</small></span></label>
           </fieldset>
         </div>
         <div class="preference-columns">
@@ -1025,7 +1025,7 @@
                 </form>
               </div>
             </section>
-            <section class="surface-card tutor-card"><div id="tutor-thread" class="tutor-thread" aria-live="polite"><div class="empty-state"><span class="empty-icon">✦</span><p>Choose general questions or a topic and start a conversation.</p></div></div><form id="tutor-form" class="tutor-form"><label class="sr-only" for="tutor-input">Ask your study companion</label><textarea id="tutor-input" rows="2" maxlength="8000" placeholder="Ask a question about this topic…" required></textarea><div class="tutor-submit-actions"><button id="tutor-mic" class="button button-secondary" type="button" aria-pressed="false">Dictate</button><button class="button button-primary" type="submit">Send <span aria-hidden="true">↑</span></button></div></form><p id="voice-input-status" class="help-text" role="status">Voice dictation is optional. Your browser may process voice input online; LearnMate does not store raw audio.</p><p id="speech-status" class="help-text" role="status" hidden></p><p class="help-text">When uploaded notes are absent or do not cover a question, the tutor may use general knowledge and will identify that basis. AI explanations can still be wrong; check important details.</p></section>
+            <section class="surface-card tutor-card"><div id="tutor-thread" class="tutor-thread" aria-live="polite"><div class="empty-state"><span class="empty-icon">✦</span><p>Choose general questions or a topic and start a conversation.</p></div></div><form id="tutor-form" class="tutor-form"><label class="sr-only" for="tutor-input">Ask your study companion</label><textarea id="tutor-input" rows="2" maxlength="8000" placeholder="Ask a question about this topic…" required></textarea><div class="tutor-submit-actions"><button id="tutor-mic" class="button button-secondary" type="button" aria-pressed="false" data-dictation-button aria-label="Dictate your question">Dictate</button><button class="button button-primary" type="submit">Send <span aria-hidden="true">↑</span></button></div></form><p id="voice-input-status" class="help-text dictation-status" role="status" aria-live="polite" data-dictation-status>Voice dictation is optional. Your browser may process voice input online; LearnMate does not store raw audio.</p><p id="speech-status" class="help-text" role="status" hidden></p><p class="help-text">When uploaded notes are absent or do not cover a question, the tutor may use general knowledge and will identify that basis. AI explanations can still be wrong; check important details.</p></section>
           </section>
 
           <section class="page-panel" data-panel="analytics" hidden>
@@ -1054,7 +1054,7 @@
                 <fieldset class="preference-group"><legend>Preferred output methods</legend>
                   <label class="preference-check"><input type="checkbox" name="output_modes" value="written"> <span><b>Written explanations</b><small>Text stays available in the conversation.</small></span></label>
                   <label class="preference-check"><input type="checkbox" name="output_modes" value="captions"> <span><b>Readable transcript / captions</b><small>Conversation text remains on screen.</small></span></label>
-                  <label class="preference-check"><input type="checkbox" name="output_modes" value="speech"> <span><b>Spoken playback</b><small>Uses an available browser voice when you select Listen.</small></span></label>
+                  <label class="preference-check"><input type="checkbox" name="output_modes" value="speech"> <span><b>Spoken playback</b><small>Adds Listen controls for tutor replies, practice content and classroom learning text.</small></span></label>
                   <p class="help-text">Sign-language output, generated visual lessons, and a live avatar are not available.</p>
                 </fieldset>
               </div>
